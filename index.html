@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shwe Paing Clothing (ရွှေပိုင်)</title>
+    <!-- မြန်မာဖောင့် လှပစေရန် Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* အရောင်နှင့် အခြေခံ ဒီဇိုင်း */
+        :root {
+            --bg-color: #f4f4f6;      /* မီးခိုးနုရောင် */
+            --card-bg: #ffffff;       /* အဖြူရောင် */
+            --gold: #c59d5f;          /* ရွှေရောင် */
+            --gold-dark: #a68042;     /* ရွှေရောင်အရင့် */
+            --text-dark: #2c2c2c;     /* စာသားအမဲနု */
+            --text-light: #666666;    /* စာသားမီးခိုး */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* အပေါ်ဆုံး Header အပိုင်း */
+        header {
+            background-color: var(--card-bg);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-left: 5px;
+            font-weight: 400;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section (စာမျက်နှာအဖွင့်အပိုင်း) */
+        .hero {
+            background: linear-gradient(135deg, #eaecef 0%, #f8f9fa 100%);
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 1px solid #e2e4e8;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero h1 .gold-text {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(197, 157, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: #ffffff;
+        }
+
+        /* Products Section (ပစ္စည်းများအပိုင်း) */
+        .section {
+            padding: 60px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ပုံထည့်ရန်နေရာ (နောက်ပိုင်းတွင် img tag ဖြင့် အစားထိုးနိုင်သည်) */
+        .product-img {
+            height: 180px;
+            background-color: #eceeef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #2c2c2c;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: background-color 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: var(--gold);
+        }
+
+        /* Why Choose Us Section */
+        .features {
+            background-color: var(--card-bg);
+            padding: 50px 5%;
+            text-align: center;
+            border-top: 1px solid #e2e4e8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-box h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-box p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer အပိုင်း */
+        footer {
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* ဖုန်းဖြင့်ကြည့်လျှင် အဆင်ပြေစေရန် */
+        @media (max-width: 600px) {
+            nav {
+                display: none; /* ဖုန်းတွင် Header ရှင်းနေစေရန် */
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- အပေါ်ဆုံး Header -->
+    <header>
+        <a href="#" class="logo">Shwe Paing <span>ရွှေပိုင်</span></a>
+        <nav>
+            <a href="#products">ပစ္စည်းများ</a>
+            <a href="#services">ဝန်ဆောင်မှု</a>
+            <a href="#contact">ဆက်သွယ်ရန်</a>
+        </nav>
+    </header>
+
+    <!-- စာမျက်နှာအဖွင့် Hero Section -->
+    <section class="hero">
+        <h1><span class="gold-text">Shwe Paing Clothing</span> (ရွှေပိုင်)</h1>
+        <p>ရိုးရှင်းလှပပြီး နေ့စဉ်ဝတ်ဆင်ရ အဆင်ပြေစေမည့် အမျိုးသမီးဝမ်းဆက်များ၊ ရှမ်းဂျာစီအင်္ကျီများ၊ အိတ်များနှင့် သဘာဝကမ်းဇော်ဆီများကို အိမ်အရောက် အခမဲ့ပို့ဆောင်ပေးနေပါသည်။</p>
+        <div class="btn-group">
+            <a href="#products" class="btn btn-primary">ပစ္စည်းများ ကြည့်မည်</a>
+            <!-- m.me/နောက်တွင် မိမိ Page Username ထည့်ပါ -->
+            <a href="https://m.me/" target="_blank" class="btn btn-outline">Messenger မှ မှာယူမည်</a>
+        </div>
+    </section>
+
+    <!-- ပစ္စည်းအမျိုးအစားများ Section -->
+    <section id="products" class="section">
+        <h2 class="section-title">ရရှိနိုင်သော ပစ္စည်းများ</h2>
+        <div class="product-grid">
+            
+            <!-- ပစ္စည်း ၁ -->
+            <div class="product-card">
+                <div class="product-img">ပုံထည့်ရန် (ဝမ်းဆက်)</div>
+                <div class="product-info">
+                    <div>
+                        <h3>အမျိုးသမီးဝမ်းဆက်</h3>
+                        <p>ခေတ်မီပြီး ဝတ်ဆင်ရ သက်တောင့်သက်သာရှိသော ဝမ်းဆက်ဒီဇိုင်းများ</p>
+                    </div>
+                    <a href="https://m.me/" target="_blank" class="order-btn">မှာယူရန်</a>
+                </div>
+            </div>
+
+            <!-- ပစ္စည်း ၂ -->
+            <div class="product-card">
+                <div class="product-img">ပုံထည့်ရန် (ရှမ်းဂျာစီ)</div>
+                <div class="product-info">
+                    <div>
+                        <h3>ရှမ်းဂျာစီအင်္ကျီ</h3>
+                        <p>နေ့စဉ်ဝတ်ဖို့ သင့်တော်ပြီး လှပသေသပ်သော ရှမ်းဂျာစီ ဒီဇိုင်းများ</p>
+                    </div>
+                    <a href="https://m.me/" target="_blank" class="order-btn">မှာယူရန်</a>
+                </div>
+            </div>
+
+            <!-- ပစ္စည်း ၃ -->
+            <div class="product-card">
+                <div class="product-img">ပုံထည့်ရန် (အိတ်များ)</div>
+                <div class="product-info">
+                    <div>
+                        <h3>အိတ်များ (Bags)</h3>
+                        <p>စတိုင်ကျပြီး နေ့စဉ်အသုံးဝင်သော အမျိုးသမီးအိတ်များ</p>
+                    </div>
+                    <a href="https://m.me/" target="_blank" class="order-btn">မှာယူရန်</a>
+                </div>
+            </div>
+
+            <!-- ပစ္စည်း ၄ -->
+            <div class="product-card">
+                <div class="product-img">ပုံထည့်ရန် (ကမ်းဇော်ဆီ)</div>
+                <div class="product-info">
+                    <div>
+                        <h3>သဘာဝကမ်းဇော်ဆီ</h3>
+                        <p>175 ml၊ 350 ml နှင့် 700 ml ပုလင်းအရွယ်အစား ၃ မျိုး ရရှိနိုင်ပါသည်။</p>
+                    </div>
+                    <a href="https://m.me/" target="_blank" class="order-btn">မှာယူရန်</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ဝန်ဆောင်မှု Section -->
+    <section id="services" class="features">
+        <div class="features-grid">
+            <div class="feature-box">
+                <h4>🚚 အိမ်အရောက် အခမဲ့ပို့ဆောင်မှု</h4>
+                <p>ပစ္စည်းမှာယူပြီး အိမ်အရောက် သက်သာစွာ လက်ခံရယူနိုင်ပါသည်။</p>
+            </div>
+            <div class="feature-box">
+                <h4>💬 လွယ်ကူစွာ မှာယူနိုင်မှု</h4>
+                <p>Facebook Messenger မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ် မေးမြန်းမှာယူနိုင်ပါသည်။</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- အောက်ဆုံး Footer Section -->
+    <footer id="contact">
+        <h3>Shwe Paing Clothing (ရွှေပိုင်)</h3>
+        <p>Facebook Page: Shwe Paing Clothing</p>
+        <p>ပို့ဆောင်မှု: ရွှေကျင်မြို့တွင်းနှင့် အနီးတစ်ဝိုက်</p>
+        <div class="copyright">
+            &copy; 2026 Shwe Paing Clothing. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
